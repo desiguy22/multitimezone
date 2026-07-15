@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZoneTab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Main Widget Container -->
+  <div id="widget">
+
+    <!-- Drag Handle / Title Bar -->
+    <div id="titlebar" class="drag-handle">
+      <span class="titlebar-text">ZoneTab</span>
+      <div class="titlebar-actions">
+        <button id="btn-premium" class="titlebar-btn" title="Premium / License">&#9733;</button>
+        <button id="btn-minimize" class="titlebar-btn" title="Minimize / Expand">&#8722;</button>
+        <button id="btn-close" class="titlebar-btn titlebar-btn-close" title="Close">&#10005;</button>
+      </div>
+    </div>
+
+    <!-- Full Table View -->
+    <div id="table-view">
+      <table id="zone-table">
+        <thead>
+          <tr>
+            <th>City</th>
+            <th>Time</th>
+            <th>Date</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="zone-tbody">
+          <!-- Rows inserted dynamically -->
+        </tbody>
+      </table>
+      <div id="add-zone-row">
+        <button id="btn-add-zone" title="Add Time Zone">+</button>
+        <span id="zone-limit-hint"></span>
+      </div>
+    </div>
+
+    <!-- Compact Bar View (minimized) -->
+    <div id="compact-view" class="hidden">
+      <span id="compact-time"></span>
+      <span id="compact-label"></span>
+    </div>
+
+  </div>
+
+  <!-- Time Zone Picker Modal -->
+  <div id="picker-overlay" class="hidden">
+    <div id="picker-modal">
+      <div id="picker-header">
+        <span>Add Time Zone</span>
+        <button id="picker-close">&times;</button>
+      </div>
+      <input type="text" id="picker-search" placeholder="Search city or time zone..." autofocus>
+      <ul id="picker-list">
+        <!-- Populated dynamically -->
+      </ul>
+    </div>
+  </div>
+
+  <!-- Premium Activation Modal -->
+  <div id="premium-overlay" class="hidden">
+    <div id="premium-modal">
+      <div id="premium-header">
+        <span>ZoneTab Premium</span>
+        <button id="premium-close">&times;</button>
+      </div>
+      <div id="premium-body">
+        <p>Unlock unlimited time zones, custom labels, and color themes.</p>
+        <p class="premium-price">One-time purchase: <strong>$4.99</strong></p>
+        <div id="premium-activated" class="hidden">
+          <p class="premium-active-msg">&#10003; Premium is active!</p>
+        </div>
+        <div id="premium-form">
+          <label for="premium-key">License Key:</label>
+          <input type="text" id="premium-key" placeholder="ZT-XXXX-XXXX-XXXX">
+          <button id="premium-activate-btn">Activate</button>
+          <p id="premium-error" class="hidden"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

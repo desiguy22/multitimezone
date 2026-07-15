@@ -1,0 +1,53 @@
+{
+  "name": "zonetab",
+  "version": "1.0.0",
+  "description": "A lightweight, transparent desktop widget for tracking multiple time zones at a glance",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win",
+    "build:portable": "electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.zonetab.app",
+    "productName": "ZoneTab",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "style.css",
+      "renderer.js",
+      "license.js",
+      "assets/**/*"
+    ]
+  },
+  "keywords": ["timezone", "widget", "desktop", "electron"],
+  "author": "ZoneTab",
+  "license": "Proprietary",
+  "type": "commonjs",
+  "dependencies": {},
+  "devDependencies": {
+    "electron": "^35.1.2",
+    "electron-builder": "^26.0.12"
+  }
+}

@@ -1,0 +1,498 @@
+/* ================================================================
+   ZoneTab — Glass-morphism desktop widget
+   ================================================================ */
+
+/* --- CSS Variables / Theme --- */
+:root {
+  --glass-bg: rgba(20, 20, 30, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.10);
+  --text-primary: rgba(255, 255, 255, 0.92);
+  --text-secondary: rgba(255, 255, 255, 0.55);
+  --accent: #5b9bd5;
+  --accent-hover: #6db5f0;
+  --danger: #e05555;
+  --danger-hover: #f06666;
+  --row-hover: rgba(255, 255, 255, 0.06);
+  --table-header: rgba(255, 255, 255, 0.08);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+}
+
+/* --- Reset --- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  font-size: 13px;
+  color: var(--text-primary);
+  user-select: none;
+}
+
+/* --- Widget Container --- */
+#widget {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+/* --- Title Bar / Drag Handle --- */
+#titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  cursor: move;
+  -webkit-app-region: drag;
+  border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.titlebar-text {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--text-secondary);
+}
+
+.titlebar-actions {
+  display: flex;
+  gap: 4px;
+  -webkit-app-region: no-drag;
+}
+
+.titlebar-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 14px;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, color 0.15s;
+}
+
+.titlebar-btn:hover {
+  background: rgba(255, 255, 255, 0.10);
+  color: var(--text-primary);
+}
+
+.titlebar-btn-close:hover {
+  background: var(--danger);
+  color: #fff;
+}
+
+/* --- Table View --- */
+#table-view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#zone-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+#zone-table thead th {
+  text-align: left;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-secondary);
+  padding: 8px 12px 6px;
+  background: var(--table-header);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+#zone-table thead th:nth-child(1) { width: 35%; }
+#zone-table thead th:nth-child(2) { width: 30%; }
+#zone-table thead th:nth-child(3) { width: 25%; }
+#zone-table thead th:nth-child(4) { width: 10%; }
+
+#zone-table tbody td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+#zone-table tbody tr {
+  transition: background 0.15s;
+}
+
+#zone-table tbody tr:hover {
+  background: var(--row-hover);
+}
+
+.zone-label {
+  font-weight: 500;
+}
+
+.zone-time {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.zone-date {
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.zone-remove-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 14px;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, color 0.15s;
+}
+
+.zone-remove-btn:hover {
+  background: rgba(255, 255, 255, 0.10);
+  color: var(--danger);
+}
+
+/* --- Add Zone Row --- */
+#add-zone-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+}
+
+#btn-add-zone {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px dashed rgba(255, 255, 255, 0.15);
+  color: var(--text-secondary);
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+#btn-add-zone:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--text-primary);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+#btn-add-zone:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+#zone-limit-hint {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+/* --- Compact Bar View --- */
+#compact-view {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 16px;
+  height: 52px;
+  cursor: pointer;
+  flex: 1;
+}
+
+#compact-view.hidden {
+  display: none;
+}
+
+#compact-time {
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+#compact-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* --- Utility --- */
+.hidden {
+  display: none !important;
+}
+
+/* ================================================================
+   Time Zone Picker Modal
+   ================================================================ */
+#picker-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+#picker-modal {
+  background: rgba(30, 30, 44, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  width: 320px;
+  max-height: 420px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.5);
+}
+
+#picker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-weight: 600;
+}
+
+#picker-close {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 18px;
+  cursor: pointer;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#picker-close:hover {
+  background: rgba(255, 255, 255, 0.10);
+  color: var(--text-primary);
+}
+
+#picker-search {
+  margin: 10px 12px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+  font-size: 13px;
+  outline: none;
+}
+
+#picker-search::placeholder {
+  color: var(--text-secondary);
+}
+
+#picker-search:focus {
+  border-color: var(--accent);
+}
+
+#picker-list {
+  list-style: none;
+  overflow-y: auto;
+  flex: 1;
+  padding: 4px 0;
+}
+
+#picker-list li {
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: background 0.1s;
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+}
+
+#picker-list li:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+#picker-list li .tz-id {
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+
+#picker-list li.no-results {
+  color: var(--text-secondary);
+  cursor: default;
+  justify-content: center;
+  font-style: italic;
+}
+
+/* Scrollbar for picker */
+#picker-list::-webkit-scrollbar {
+  width: 4px;
+}
+#picker-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+#picker-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+}
+
+/* ================================================================
+   Premium Activation Modal
+   ================================================================ */
+#premium-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+#premium-modal {
+  background: rgba(30, 30, 44, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  width: 340px;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.5);
+}
+
+#premium-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-weight: 600;
+}
+
+#premium-close {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 18px;
+  cursor: pointer;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#premium-close:hover {
+  background: rgba(255, 255, 255, 0.10);
+  color: var(--text-primary);
+}
+
+#premium-body {
+  padding: 16px;
+}
+
+#premium-body p {
+  margin-bottom: 10px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.premium-price {
+  text-align: center;
+  font-size: 16px;
+  color: var(--text-primary) !important;
+}
+
+.premium-active-msg {
+  color: #4caf50 !important;
+  font-weight: 600;
+  text-align: center;
+}
+
+#premium-form label {
+  display: block;
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+#premium-key {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-family: monospace;
+  letter-spacing: 1px;
+  outline: none;
+  margin-bottom: 10px;
+}
+
+#premium-key::placeholder {
+  color: var(--text-secondary);
+  font-family: inherit;
+  letter-spacing: 0;
+}
+
+#premium-key:focus {
+  border-color: var(--accent);
+}
+
+#premium-activate-btn {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+#premium-activate-btn:hover {
+  background: var(--accent-hover);
+}
+
+#premium-error {
+  color: var(--danger);
+  font-size: 12px;
+  margin-top: 8px;
+  text-align: center;
+}
